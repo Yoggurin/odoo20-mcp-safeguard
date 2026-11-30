@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mcp_safeguard_policy_list" model="ir.ui.view">
+        <field name="name">mcp.safeguard.policy.list</field>
+        <field name="model">mcp.safeguard.policy</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="po_approval_threshold_usd"/>
+                <field name="price_change_threshold_pct"/>
+                <field name="require_invoice_approval"/>
+                <field name="require_payment_approval"/>
+                <field name="require_unlink_approval"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mcp_safeguard_policy_form" model="ir.ui.view">
+        <field name="name">mcp.safeguard.policy.form</field>
+        <field name="model">mcp.safeguard.policy</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="active"/>
+                            <field name="po_approval_threshold_usd"/>
+                            <field name="price_change_threshold_pct"/>
+                        </group>
+                        <group>
+                            <field name="require_invoice_approval"/>
+                            <field name="require_payment_approval"/>
+                            <field name="require_unlink_approval"/>
+                            <field name="approval_ttl_minutes"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mcp_safeguard_audit_list" model="ir.ui.view">
+        <field name="name">mcp.safeguard.audit.list</field>
+        <field name="model">mcp.safeguard.audit</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="seq"/>
+                <field name="event_type"/>
+                <field name="tool_name"/>
+                <field name="model_name"/>
+                <field name="record_ref"/>
+                <field name="decision"/>
+                <field name="entry_hash"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_mcp_safeguard_policy" model="ir.actions.act_window">
+        <field name="name">SafeGuard Policies</field>
+        <field name="res_model">mcp.safeguard.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_mcp_safeguard_audit" model="ir.actions.act_window">
+        <field name="name">Immutable SHA-256 Audit Log</field>
+        <field name="res_model">mcp.safeguard.audit</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_mcp_safeguard_root" name="MCP SafeGuard" sequence="95"/>
+    <menuitem id="menu_mcp_safeguard_policy" name="Firewall Policies" parent="menu_mcp_safeguard_root" action="action_mcp_safeguard_policy" sequence="10"/>
+    <menuitem id="menu_mcp_safeguard_audit" name="SHA-256 Audit Log" parent="menu_mcp_safeguard_root" action="action_mcp_safeguard_audit" sequence="20"/>
+</odoo>

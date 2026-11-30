@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_mcp_safeguard" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mcp.safeguard</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="MCP SafeGuard" name="odoo20_mcp_safeguard">
+                    <block title="Human-in-the-Loop Firewall Proxy" name="mcp_safeguard_proxy">
+                        <setting string="Cloudflare / Node SafeGuard URL">
+                            <field name="safeguard_proxy_url"/>
+                        </setting>
+                        <setting string="HMAC-SHA256 Shared Secret">
+                            <field name="safeguard_hmac_secret" password="True"/>
+                        </setting>
+                        <setting string="Purchase Order Approval Threshold (USD)">
+                            <field name="safeguard_po_threshold"/>
+                        </setting>
+                        <setting string="Approval Channels">
+                            <field name="safeguard_telegram_chat_id" placeholder="Telegram Chat ID"/>
+                            <field name="safeguard_slack_webhook" placeholder="Slack Webhook URL"/>
+                            <field name="safeguard_approver_email" placeholder="CFO Email"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

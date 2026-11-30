@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mcp_safeguard_policy_user,mcp.safeguard.policy.user,model_mcp_safeguard_policy,base.group_user,1,0,0,0
+access_mcp_safeguard_policy_manager,mcp.safeguard.policy.manager,model_mcp_safeguard_policy,base.group_system,1,1,1,1
+access_mcp_safeguard_audit_user,mcp.safeguard.audit.user,model_mcp_safeguard_audit,base.group_user,1,0,0,0
+access_mcp_safeguard_audit_manager,mcp.safeguard.audit.manager,model_mcp_safeguard_audit,base.group_system,1,0,1,0
