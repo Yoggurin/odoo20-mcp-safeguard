@@ -1,3 +1,5 @@
+DEFAULT_SAFEGUARD_PROXY_URL = "https://odoo20-mcp-safeguard.us-duty-shield-cape-sec232-mcp.workers.dev"
+
 try:
     from odoo import fields, models
 except ImportError:  # pragma: no cover
@@ -12,7 +14,11 @@ if models is not None:
         safeguard_proxy_url = fields.Char(
             string="SafeGuard Proxy URL",
             config_parameter="odoo20_mcp_safeguard.proxy_url",
-            default="https://odoo20-mcp-safeguard.workers.dev",
+            default=DEFAULT_SAFEGUARD_PROXY_URL,
+        )
+        safeguard_api_key = fields.Char(
+            string="SafeGuard API Key",
+            config_parameter="odoo20_mcp_safeguard.api_key",
         )
         safeguard_hmac_secret = fields.Char(
             string="Shared HMAC-SHA256 Secret",
