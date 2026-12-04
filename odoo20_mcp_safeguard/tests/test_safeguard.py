@@ -11,6 +11,14 @@ assert _SPEC and _SPEC.loader
 safeguard_crypto = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(safeguard_crypto)
 
+_SETTINGS_PATH = (
+    pathlib.Path(__file__).resolve().parents[1] / "models" / "res_config_settings.py"
+)
+_SETTINGS_SPEC = importlib.util.spec_from_file_location("res_config_settings", _SETTINGS_PATH)
+assert _SETTINGS_SPEC and _SETTINGS_SPEC.loader
+res_config_settings = importlib.util.module_from_spec(_SETTINGS_SPEC)
+_SETTINGS_SPEC.loader.exec_module(res_config_settings)
+
 
 class TestOdooSafeguardCrypto(unittest.TestCase):
     def test_sign_and_verify_decision_token(self):
@@ -76,6 +84,13 @@ class TestOdooSafeguardCrypto(unittest.TestCase):
         bad = safeguard_crypto.verify_audit_chain([tampered_e1, e2])
         self.assertFalse(bad["valid"])
         self.assertEqual(bad["broken_at_seq"], 1)
+
+    def test_default_proxy_url_points_to_deployed_worker(self):
+        self.assertEqual(
+            res_config_settings.DEFAULT_SAFEGUARD_PROXY_URL,
+            "https://odoo20-mcp-safeguard.us-duty-shield-cape-sec232-mcp.workers.dev",
+        )
+        self.assertNotIn(".zip", res_config_settings.DEFAULT_SAFEGUARD_PROXY_URL)
 
 
 if __name__ == "__main__":
