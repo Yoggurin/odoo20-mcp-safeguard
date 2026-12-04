@@ -11,6 +11,9 @@
                         <setting string="Cloudflare / Node SafeGuard URL">
                             <field name="safeguard_proxy_url"/>
                         </setting>
+                        <setting string="SafeGuard API Key">
+                            <field name="safeguard_api_key" password="True" placeholder="sg_live_..."/>
+                        </setting>
                         <setting string="HMAC-SHA256 Shared Secret">
                             <field name="safeguard_hmac_secret" password="True"/>
                         </setting>
